@@ -1,0 +1,1391 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+       font-family: 'Open Sans';
+    }
+
+    body {
+      background: #f4f4f4;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      height:200px;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav .left, nav .right {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    nav img {
+      width: 80px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .register-btn {
+      background: #FF3B30;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* SEARCH BAR */
+    .search-container {
+      position: absolute;
+      top: 150px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border: 2px solid #ccc;
+      width: 500px;
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      border-radius: 12px;
+    }
+
+    .search-container input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 18px;
+    }
+
+    .search-container svg {
+      width: 25px;
+      height: 25px;
+      cursor: pointer;
+    }
+
+
+    
+.popup-menu {
+  position: absolute;
+  top: 170px;
+  right: 60px;
+  background-color: white;
+ 
+  border-radius: 6px;
+  width: 320px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+  z-index: 1;
+}
+
+.popup-menu.show {
+  display: flex;
+}
+
+.popup-menu h3 {
+  margin: 0;
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.popup-menu ul {
+  list-style: none;
+ 
+  margin: 10;
+  padding: 20px 15px;
+}
+
+.popup-menu ul li {
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  
+}
+
+.popup-menu ul li:last-child {
+  border-bottom: none;
+ 
+}
+
+.popup-menu ul li a {
+  font-size: 20px;
+  text-decoration: none;
+  display: block;
+  color:black;
+  padding: 10px 15px;
+  transition: background 0.3s;
+}
+
+.popup-menu ul li a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+
+
+
+    /* HERO SECTION */
+    .hero {
+      width: 100%;
+      height: 100vh;
+      background: url(1.jpeg) center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: white;
+      padding-top: 100px;
+    }
+
+    .hero h1 {
+      font-size: 70px;
+      font-weight: 700;
+    }
+
+    .hero h2 {
+      margin-top: 10px;
+      font-size: 45px;
+      font-weight: 400;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      gap: 25px;
+    }
+
+    .btn-start {
+      background: #FF3B30;
+      padding: 15px 35px;
+      border-radius: 12px;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-enquiry {
+      padding: 15px 35px;
+      border-radius: 12px;
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero p {
+      margin-top: 40px;
+      width: 60%;
+      font-size: 20px;
+    }
+
+
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background: #f9fafc;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+  font-weight: 700;
+  color: #ff3b3b;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #222;
+}
+
+.nav-links a:first-child {
+  color: #ff3b3b;
+}
+
+/* search bar */
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  width: 380px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.search-wrapper input {
+  flex: 1;
+  border: none;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.search-wrapper input:focus {
+  outline: none;
+}
+
+.search-btn {
+  width: 52px;
+  border: none;
+  background: #fff;
+  cursor: pointer;
+  border-left: 1px solid #ddd;
+}
+
+/* right icons */
+
+.right-icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 20px;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.icon-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+
+.buttons img{
+    width: 200px;
+    height:50px;
+}
+.buttons p{
+    font-size: 16px;
+}
+.buttons span{
+    font-size: 12px;
+}
+/* popup */
+
+.notify-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 90px;
+  z-index: 1000;
+}
+
+.notify-popup.show {
+  display: flex;
+}
+
+.notify-content {
+  background: #ffffff;
+  width: 70%;
+  max-width: 900px;
+  border-radius: 4px;
+  padding: 18px 22px 22px;
+}
+
+.notify-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.notify-header h3 {
+  font-size: 18px;
+}
+
+.close-btn {
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.notify-content p {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+
+.why-choose-us {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 50px;
+    color: #333;
+}
+
+
+.features-grid {
+    display: flex;
+    justify-content: center; 
+    gap: 30px; 
+    flex-wrap: wrap; 
+}
+
+/* Individual Card Styling */
+.feature-card {
+    width: 250px; /* Fixed width for the cards */
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    padding: 15px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px); /* Slight lift on hover */
+}
+
+/* Image Styling */
+.image-container {
+    width: 100%;
+    height: 250px; /* Fixed height for consistent card size */
+    overflow: hidden;
+    border-radius: 3px;
+    margin-bottom: 15px;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the container without distortion */
+    display: block;
+}
+
+/* Text Styling */
+.feature-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+/* --- Responsive Design (for smaller screens) --- */
+
+@media (max-width: 1100px) {
+    /* Allow cards to take up more space and wrap sooner */
+    .feature-card {
+        width: 40%; /* Two cards per row */
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+    /* Stack cards vertically on very small screens */
+    .feature-card {
+        width: 80%; /* Almost full width */
+    }
+
+    .section-title {
+        font-size: 2em;
+    }
+}
+
+/* General Styling (Re-use from previous CSS) */
+/*
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f7f7f7; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+*/
+
+/* --- ABOUT US SECTION STYLING --- */
+
+.about-us-section {
+    padding: 0 0 60px 0; /* Padding at the bottom for the next title */
+    background-color: #f7f7f7; 
+}
+
+/* Flex Container for Image and Text */
+.about-content {
+    display: flex;
+    align-items: stretch; /* Ensures both sides stretch to the full height */
+    background-color: #ffffff; /* White background for the content area */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05); /* Optional: A slight shadow */
+}
+
+/* Image Container Styling (Left Side) */
+.about-image-container {
+    flex: 1; /* Takes up equal space in a balanced layout */
+    min-width: 50%; /* Ensures it takes up at least half the width */
+    overflow: hidden;
+    position: relative;
+}
+
+.about-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the container */
+    display: block;
+}
+
+/* Text Container Styling (Right Side) */
+.about-text-container {
+    flex: 1; /* Takes up equal space */
+    padding: 60px 40px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically center the text block */
+}
+
+.about-text-container .section-title {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+    /* Reset text-align if inherited from a broader section title styling */
+    text-align: left; 
+}
+
+.about-description {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #555;
+    max-width: 600px; /* Prevents text from stretching too wide on large screens */
+}
+
+/* Next Section Title Styling */
+.next-section-title {
+    font-size: 2em;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 0;
+    color: #333;
+}
+
+/* --- Responsive Design (for smaller screens) --- */
+
+@media (max-width: 900px) {
+    .about-content {
+        flex-direction: column; /* Stack the image and text vertically */
+    }
+
+    .about-image-container {
+        min-width: 100%; /* Image takes full width */
+        height: 350px; /* Set a fixed height for the image */
+    }
+
+    .about-text-container {
+        padding: 40px 20px;
+    }
+
+    .about-text-container .section-title {
+        text-align: center; /* Center the title on mobile */
+    }
+
+    .about-description {
+        text-align: center; /* Center the text on mobile */
+    }
+}
+
+/* --- Section Layout --- */
+.popular-programs {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto; /* Center the section on the page */
+    padding: 20px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5em;
+    font-weight: 500;
+    margin-bottom: 50px;
+    color: #333;
+}
+
+/* --- Card Container (Flexbox) --- */
+.program-cards-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows cards to wrap on smaller screens */
+    gap: 30px; /* Space between the cards */
+    justify-content: center; /* Center the cards if there's extra space */
+}
+
+/* --- Individual Card Styling --- */
+.program-card {
+    background-color: white;
+    border-radius: 8px; /* Slightly rounded corners */
+    width: 250px; /* Fixed width for the cards */
+    max-width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    padding: 15px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Card Header (Title, Duration, Favorite Button) --- */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+    padding: 0 10px;
+}
+
+.card-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.duration {
+    position: absolute;
+    top: -15px; /* Position above the title */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.9em;
+    color: #666;
+}
+
+.favorite-btn {
+    background-color: white;
+    color: #FF3B30;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 1.1em;
+    cursor: pointer;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+}
+
+/* --- Image Styling --- */
+.card-image-container {
+    width: 100%;
+    height: 300px; /* Fixed height for consistent image size */
+    overflow: hidden;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the container without distortion */
+    display: block;
+}
+
+/* --- Details Section --- */
+.card-details {
+    padding: 0 5px;
+    line-height: 1.4;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.program-focus {
+    color: #FF3B30; /* The pink/red color for 'Improve Flexibility' */
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.trainer-info, .price {
+    color: #666;
+    margin: 2px 0;
+}
+
+.trainer-info {
+    color: #333; /* Slightly darker for the trainer/price line */
+}
+
+.price {
+    color: #FF3B30; /* Use the accent color for the price */
+    font-weight: 600;
+}
+
+/* --- Button Styling --- */
+.start-now-btn {
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 10px 0;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 0 auto; /* Center the button */
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%; /* Full width within the card padding */
+    font-weight: 600;
+}
+
+.start-now-btn:hover {
+    background-color: #333;
+}
+
+/* --- Media Queries for Responsiveness --- */
+/* Adjusts layout for smaller screens */
+@media (max-width: 600px) {
+    .program-cards-container {
+        flex-direction: column; /* Stack cards vertically on small screens */
+        align-items: center;
+    }
+
+    .program-card {
+        width: 90%; /* Make cards wider on small screens */
+    }
+}
+
+
+
+/* --- Section Layout --- */
+.subscription-plans {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5em;
+    font-weight: 500;
+    margin-bottom: 50px;
+    color: #333;
+}
+
+/* --- Card Container (Flexbox) --- */
+.plans-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Space between cards */
+    flex-wrap: wrap; /* Allows wrapping on small screens */
+}
+
+/* --- Individual Card Styling --- */
+.plan-card {
+    background-color: white;
+    border-radius: 10px;
+    width: 300px; /* Fixed width for the cards */
+    max-width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.plan-title {
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.plan-price {
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* --- Trial/Banner Styling --- */
+.plan-trial {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    color: white;
+    font-size: 0.9em;
+}
+
+.no-trial {
+    background-color: black;
+}
+
+.premium-trial {
+    background-color: #007bff; /* Blue color */
+}
+
+.standard-trial {
+    background-color: #FF3B30; /* Red color */
+}
+
+/* --- Features List Styling --- */
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.plan-features li {
+    padding: 10px 0;
+    font-size: 1em;
+    border-bottom: 1px solid #eee;
+}
+
+.plan-features li:last-child {
+    border-bottom: none;
+}
+
+.icon {
+    margin-right: 10px;
+    font-weight: 700;
+}
+
+.checkmark {
+    color: #00cc00; /* Green checkmark */
+    font-size: 1.1em;
+}
+
+.cross {
+    color: #FF3B30; /* Red cross */
+    font-size: 1.1em;
+}
+
+/* --- Action Buttons --- */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 12px 0;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    width: 50%;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.subscribe-btn {
+    background-color: #ff4d4d; /* Primary red button */
+    color: white;
+    border-color: #ff4d4d;
+}
+
+.detail-btn {
+    background-color: white;
+    color: #333;
+    border-color: #ccc;
+}
+
+/* Hover effects */
+.subscribe-btn:hover {
+    background-color: #e63946;
+}
+
+.detail-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 1000px) {
+    .plans-container {
+        flex-direction: column; /* Stack cards vertically on smaller screens */
+        align-items: center;
+    }
+}
+
+
+/* --- Trainer Section Reset & Layout --- */
+.our-trainers {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px 0;
+    text-align: center;
+    background-color: #f5f5f5; /* Light grey background */
+    font-family: Arial, sans-serif;
+}
+
+.our-trainers .section-title {
+    font-size: 2.5em;
+    font-weight: 500;
+    margin-bottom: 50px;
+    color: #333;
+}
+
+.trainers-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+/* --- Trainer Card Styling --- */
+.trainer-card {
+    background-color: white;
+    border-radius: 10px;
+    width: 250px; 
+    max-width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.trainer-image-container {
+    height: 350px; 
+    width: 100%;
+    overflow: hidden;
+    /* Optional: Rounded top corners for the image container */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.trainer-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Crop and cover the area */
+    display: block;
+}
+
+.trainer-info-body {
+    padding: 20px 15px;
+}
+
+.trainer-name {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+}
+
+.trainer-specialty {
+    color: #FF3B30;
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.trainer-certifications, .trainer-experience {
+    font-size: 0.85em;
+    color: #666;
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+
+.trainer-certifications, .trainer-experience {
+    font-size: 0.85em;
+    color: #666;
+}
+.trainer-certifications strong, .trainer-experience strong {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Media Query for responsiveness */
+@media (max-width: 650px) {
+    .trainers-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .trainer-card {
+        width: 90%;
+    }
+}
+
+
+/* GLOBAL STYLES & RESETS */
+
+
+section {
+    padding: 60px 20px;
+}
+
+.section-title {
+    font-size: 2.5em;
+    font-weight: 500;
+    margin-bottom: 50px;
+    text-align: center;
+    color: #333;
+}
+
+.our-trainers {
+    padding-top: 20px; 
+}
+
+.trainers-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.trainer-card {
+    background-color: white;
+    border-radius: 10px;
+    width: 270px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.trainer-image-container {
+    height: 350px;
+    width: 100%;
+}
+
+.trainer-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.trainer-info-body {
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.trainer-name {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.trainer-specialty {
+    color: #ff3366; /* Red/Pink accent color */
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.trainer-certifications, .trainer-experience {
+    font-size: 0.85em;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Styling for the bold labels (simulated with standard text for simplicity) */
+.trainer-certifications {
+    font-weight: bold;
+    color: #333;
+}
+.trainer-experience {
+    font-weight: bold;
+    color: #333;
+}
+
+
+.subscription-plans {
+    background-color: white; /* Contrast background */
+}
+
+.plans-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.plan-card {
+    background-color: white;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px solid #eee;
+}
+/* Highlighted card style */
+.premium-plan {
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+}
+
+.plan-price {
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #333;
+}
+.standard-plan .plan-price {
+    color: #FF3B30; /* Red price for Standard plan */
+}
+
+/* Trial/Banner Styling */
+.plan-trial {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    color: white;
+    font-size: 0.9em;
+}
+
+.no-trial { background-color: black; }
+.premium-trial { background-color: #007bff; } /* Blue for Premium */
+.standard-trial { background-color: #FF3B30; } /* Red for Standard */
+
+/* Features List Styling */
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.plan-features li {
+    padding: 10px 0;
+    font-size: 1em;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}
+
+.icon { margin-right: 10px; font-weight: 700; font-size: 1.1em; }
+.checkmark { color: #00cc00; } 
+.cross { color: #ff4d4d; } 
+
+/* Action Buttons */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 12px 0;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    width: 50%;
+    font-weight: 600;
+}
+
+.subscribe-btn {
+    background-color: #ff4d4d; 
+    color: white;
+    border: none;
+}
+
+.detail-btn {
+    background-color: white;
+    color: #333;
+    border: 1px solid #ccc;
+}
+.detail-btn:hover { background-color: #f0f0f0; }
+
+
+.faq-section {
+    background-color: #f5f5f5; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.faq-container {
+    padding: 0 20px;
+}
+
+.faq-item {
+    background-color: white;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.faq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+}
+
+.faq-title {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin: 0;
+}
+
+.faq-toggle {
+    font-size: 1.5em;
+    color: #333;
+    transition: transform 0.3s ease;
+}
+
+.faq-header.active .faq-toggle {
+    transform: rotate(180deg);
+}
+
+.faq-content {
+    /* Initially hidden */
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding: 0 20px;
+}
+
+.faq-content.active {
+    /* JavaScript will set the actual max-height */
+    padding: 0 20px 20px 20px;
+}
+
+.faq-content p {
+    margin: 0;
+    line-height: 1.6;
+    color: #555;
+}
+
+
+/* --- Media Queries for responsiveness --- */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2em;
+    }
+    .trainers-container, .plans-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .trainer-card, .plan-card {
+        width: 90%;
+    }
+}
+
+
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 100%px;
+    margin: 0 auto;
+    /* padding-bottom: 10px; */
+    border-bottom: 1px solid #333; /* Separator line above copyright */
+}
+
+/* --- Column Styling --- */
+.footer-column {
+    flex: 1; /* Allows columns to grow */
+    min-width: 180px; /* Minimum width before wrapping */
+    margin-bottom: 10px;
+    /* padding: 0 15px; */
+}
+
+.column-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    
+}
+
+
+
+.footer-logo {
+    width: 60px; /* Size for the small logo next to 'About Us' */
+    height: 60px;
+   
+    border-radius: 5px;
+    margin-bottom: 15px;
+    display: block; /* Ensures it takes its own line */
+}
+.footer-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+.footer-about .column-title {
+    margin-top: -10px; 
+}
+
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color:black;
+    font-size: 0.95em;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #FF3B30; 
+}
+
+
+.footer-contact-social {
+    position: relative;
+    overflow: hidden; 
+}
+
+.contact-info {
+    
+    font-size: 0.95em;
+    margin-bottom: 8px;
+}
+
+.social-links-area {
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.follow-text {
+    font-weight: bold;
+    
+    margin-right: 15px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 0.8em;
+    transition: background-color 0.2s;
+}
+.social-icon:hover {
+    background-color: #FF3B30;
+}
+
+
+.footer-decoration-image {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 150px; 
+    height: auto;
+    opacity: 0.8; 
+}
+.footer-decoration-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 15px;
+    font-size: 0.85em;
+}
+
+
+
+.legal-links a {
+   
+    text-decoration: none;
+    padding: 0 5px;
+    color:black;
+}
+
+
+
+@media (max-width: 768px) {
+    .footer-container {
+        justify-content: flex-start;
+    }
+    .footer-column {
+        min-width: 45%; 
+        padding: 0 10px;
+    }
+    .footer-contact-social {
+        min-width: 100%; 
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    .footer-decoration-image {
+        display: none; 
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-column {
+        min-width: 100%; 
+    }
+}

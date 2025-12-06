@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition & Meals</title>
+ <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    max-width: 900px;
+}
+
+.title, .sub-title {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.header-img img {
+    width: 50%;
+    border-radius: 8px;
+    margin-left: 270px;     
+}
+
+.feature-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+
+
+.feature-box1 {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+.feature-box label {
+    font-size: 14px;
+}
+
+.meal-table {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+}
+
+.column h3 {
+    color: crimson;
+}
+
+.icon {
+    color: green;
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.day-col h3 {
+    color: #333 !important;
+    font-weight: bold;
+}
+
+.food{
+margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+.days{
+    margin-left: 50px;
+    margin-top: 50px;
+    line-height: 3rem;
+}
+
+    </style>
+</head>
+
+<body>
+
+
+     <nav>
+    <div class="left">
+      <img src="15.png" alt="Logo" />
+      </div>
+      <a href="home.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="weekly.html">Tracking</a>
+      <a href="Subscription_plans.html">Subscriptions</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+         <img src="44.png" alt="profile"  id="profileIcon">
+        <a href="wishlist.html"><i class="fa fa-heart" style="font-size: 20px;"></i></a>
+         <button id="bellBtn" class="icon-btn">
+     <i class="fa fa-bell" style="font-size: 24px;"></i>
+
+    </button>
+        
+
+    <div id="notifyBox" class="notify-popup">
+  <div class="notify-content">
+    <div class="notify-header">
+      <h3>Program Notification Messages</h3>
+      <button id="closePopup" class="close-btn">&times;</button>
+    </div>
+    <p>1. New program Available</p>
+    <p>New program Alert!</p>
+    <p>
+      Advanced fitnesswellness Techniques is now live. Start learning the latest
+      in worldwide and user flows today.
+    </p>
+  </div>
+</div>
+         <div class="search-container">
+    <input type="text" placeholder="Search program" />
+    <a href="programs.html">🔍</a>
+  </div>
+    </nav>
+
+     <div class="popup-menu" id="popupMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li><a href="personal-information.html">Account Information</a></li>
+      <li><a href="my-program.html">My Program</a></li>
+      <li><a href="password.html">Password Manager</a></li>
+      <li><a href="logout.html">Logout</a></li>
+    </ul>
+  </div>
+
+ 
+
+<div class="container">
+
+    <h2 class="title">Nutrition and meals</h2>
+
+    <!-- Header Image -->
+    <div class="header-img">
+        <img src="41.jpeg" alt="Food Prep">
+    </div><br><br>
+
+    <!-- Feature Box -->
+    <div class="feature-box">
+        <label><input type="radio" name="feat"> Weekly Progress Tracking</label>
+        <label><input type="radio" name="feat" > Nutrition & Meal Plans</label>
+    </div><br>
+     <div class="feature-box1">
+        <label><input type="radio" name="feat" checked> Daily Guided Workouts</label></div><br>
+         <div class="feature-box">
+        <label><input type="radio" name="feat"> Motivational Challenges</label>
+        <label><input type="radio" name="feat"> Expert Tips & Coaching</label>
+        </div>
+    </div><br><br>
+
+    <h2 class="sub-title">Weekly Meal Plan Overview</h2>
+
+    <!-- Meal Table -->
+    <div class="meal-table">
+
+        <div class="days">
+        <div class="column day-col">
+            <h3>Day</h3>
+            <p>Monday</p>
+            <p>Tuesday</p>
+            <p>Wednesday</p>
+            <p>Thursday</p>
+            <p>Friday</p>
+            <p>Saturday</p>
+            <p>Sunday</p>
+        </div></div>
+
+        <div class="food">
+        <div class="column">
+            <h3>Breakfast</h3>
+            <p><span class="icon">✔</span> Oatmeal + Berries</p>
+            <p><span class="icon">✔</span> Avocado Toast + Egg</p>
+            <p><span class="icon">✔</span> Smoothie Bowl</p>
+            <p><span class="icon">✔</span> Scrambled Eggs + Toast</p>
+            <p><span class="icon">✔</span> Protein Pancakes</p>
+            <p><span class="icon">✔</span> Yogurt Parfait</p>
+            <p><span class="icon">✔</span> Banana Protein Shake</p>
+        </div>
+
+        <div class="column">
+            <h3>Dinner</h3>
+            <p><span class="icon">✔</span> Quinoa + Veggie Stir-fry</p>
+            <p><span class="icon">✔</span> Brown Rice + Salmon</p>
+            <p><span class="icon">✔</span> Grilled Turkey Breast</p>
+            <p><span class="icon">✔</span> Zucchini Noodles + Tofu</p>
+            <p><span class="icon">✔</span> Pasta + Lean Meat Sauce</p>
+            <p><span class="icon">✔</span> Veggie Tacos</p>
+            <p><span class="icon">✔</span> Stir-fried Chicken + Rice</p>
+        </div>
+
+    
+
+ 
+    
+
+        <div class="column">
+            <h3>Lunch</h3>
+            <p><span class="icon">✔</span> Grilled Chicken Bowl</p>
+            <p><span class="icon">✔</span> Tuna Salad Wrap</p>
+            <p><span class="icon">✔</span> Chickpea Salad</p>
+            <p><span class="icon">✔</span> Lentil Soup + Bread</p>
+            <p><span class="icon">✔</span> Chicken Caesar Salad</p>
+            <p><span class="icon">✔</span> Quinoa Tabbouleh Bowl</p>
+            <p><span class="icon">✔</span> Baked Sweet Potato</p>
+        </div>
+
+        <div class="column">
+            <h3>Snack Ideas</h3>
+            <p><span class="icon">✔</span> Greek Yogurt + Nuts</p>
+            <p><span class="icon">✔</span> Apple Slices + Peanut Butter</p>
+            <p><span class="icon">✔</span> Protein Bar</p>
+            <p><span class="icon">✔</span> Carrot Sticks + Hummus</p>
+            <p><span class="icon">✔</span> Handful of Almonds</p>
+            <p><span class="icon">✔</span> Rice Cakes + Avocado</p>
+            <p><span class="icon">✔</span> Cottage Cheese + Fruit</p>
+        </div>
+
+    </div>
+
+</div>
+
+ <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column">
+           
+            <div class="footer-logo">
+                <img src="15.png" alt="Fitness Center Logo">
+            </div></div>
+             <div class="footer-column">
+            <h3 class="column-title">About Us</h3>
+            <ul class="footer-links">
+                <li><a href="#">Who We Are</a></li>
+                <li><a href="#">Our Mission</a></li>
+                <li><a href="#">How It Works</a></li>
+                <li><a href="#">Success</a></li>
+                <li><a href="#">Courses</a></li>
+            </ul>
+        </div>
+       
+
+        <div class="footer-column">
+            <h3 class="column-title">Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="#">Browse</a></li>
+                <li><a href="#">Packages</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="column-title">Feature</h3>
+            <ul class="footer-links">
+                <li><a href="#">HIIT</a></li>
+                <li><a href="#">Strength Yoga</a></li>
+                <li><a href="#">Cardio</a></li>
+                <li><a href="#">Cycling</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-social">
+            <h3 class="column-title">Contact & Social</h3>
+            <p class="contact-info">123 saik Street, Chennai, TN</p>
+            <p class="contact-info">+91-7867980-688</p>
+            <p class="contact-info">Fitness@fitnesscenter.com</p>
+
+            <div class="social-links-area">
+                <p class="follow-text">Follow Us on :</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">▶️</a> 
+                    <a href="#" class="social-icon">📷</a> 
+                    <a href="#" class="social-icon">📘</a> 
+                </div>
+            </div>
+             <div class="footer-column">
+            <div class="footer-decoration-image">
+                <img src="dumbells.jpeg" alt="Weights and fitness equipment">
+            </div></div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p class="copyright">© 2025 Fitness Center. All rights reserved.</p>
+        <p class="legal-links">
+            <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+
+    <!-- ---------------- JS ---------------- -->
+    <script>
+
+      
+  const bellBtn = document.getElementById("bellBtn");
+  const notifyBox = document.getElementById("notifyBox");
+  const closePopup = document.getElementById("closePopup");
+
+  bellBtn.addEventListener("click", () => {
+    notifyBox.classList.add("show");
+  });
+
+  closePopup.addEventListener("click", () => {
+    notifyBox.classList.remove("show");
+  });
+
+  // close when clicking outside
+  window.addEventListener("click", (e) => {
+    if (e.target === notifyBox) {
+      notifyBox.classList.remove("show");
+    }
+  });
+
+
+
+
+     const profileIcon = document.getElementById('profileIcon');
+    const popupMenu = document.getElementById('popupMenu');
+
+    profileIcon.addEventListener('click', () => {
+      popupMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileIcon.contains(e.target) && !popupMenu.contains(e.target)) {
+        popupMenu.classList.remove('show');
+      }
+    });
+
+        // Simple Search Function
+        document.getElementById("searchInput").addEventListener("keyup", function() {
+            alert("Search triggered: " + this.value);
+        });
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Program and Subscription</title>
+   <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+   * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+  background: #f5f5f7;
+  color: #222;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px 40px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+/* Top row */
+
+.top-row {
+  display: flex;
+  width: 800px;
+  height:400px;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.premium-card {
+  flex: 1.2;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px 26px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+.premium-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.plan-title {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.trial-btn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #2d8cff;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.price {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.features {
+  list-style: none;
+}
+
+.features li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.features li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #25c46a;
+  font-size: 13px;
+}
+
+/* Start program button */
+
+.start-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.start-btn {
+  background: #ff4b4b;
+  color: #fff;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(255, 75, 75, 0.4);
+}
+
+/* Bottom row */
+
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 30px;
+}
+
+/* Program card (left) */
+
+.program-card {
+  background: #ff4b4b;
+  color: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.program-image img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.program-info {
+  padding: 18px 20px 20px;
+}
+
+.program-info h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.duration,
+.price-local,
+.trainer {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.price-local {
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.rating {
+  margin-top: 10px;
+  color: #ffd658;
+}
+
+/* Program details (right) */
+
+.program-details h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.program-details p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  color: #555;
+}
+
+.program-details h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.included {
+  list-style: none;
+}
+
+.included li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.included li::before {
+  content: "●";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #25c46a;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .top-row {
+    flex-direction: column;
+  }
+
+  .bottom-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.plan{
+    display: flex;
+    justify-content: space-between;
+}
+.plan img{
+    width: 200px;
+    height:200px;
+    
+}
+    </style>
+</head>
+<body>
+
+     <nav>
+    <div class="left">
+      <img src="15.png" alt="Logo" />
+      </div>
+      <a href="home.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="weekly.html">Tracking</a>
+      <a href="Subscription_plans.html">Subscriptions</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+         <img src="44.png" alt="profile"  id="profileIcon">
+        <a href="wishlist.html"><i class="fa fa-heart" style="font-size: 20px;"></i></a>
+         <button id="bellBtn" class="icon-btn">
+     <i class="fa fa-bell" style="font-size: 24px;"></i>
+
+    </button>
+        
+
+    <div id="notifyBox" class="notify-popup">
+  <div class="notify-content">
+    <div class="notify-header">
+      <h3>Program Notification Messages</h3>
+      <button id="closePopup" class="close-btn">&times;</button>
+    </div>
+    <p>1. New program Available</p>
+    <p>New program Alert!</p>
+    <p>
+      Advanced fitnesswellness Techniques is now live. Start learning the latest
+      in worldwide and user flows today.
+    </p>
+  </div>
+</div>
+         <div class="search-container">
+    <input type="text" placeholder="Search program" />
+    <a href="programs.html">🔍</a>
+  </div>
+    </nav>
+
+     <div class="popup-menu" id="popupMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li><a href="personal-information.html">Account Information</a></li>
+      <li><a href="my-program.html">My Program</a></li>
+      <li><a href="password.html">Password Manager</a></li>
+      <li><a href="logout.html">Logout</a></li>
+    </ul>
+  </div>
+
+ 
+
+  <div class="page">
+    <h1>My Program and subscription</h1>
+
+    <div class="top-row">
+      <!-- Premium card -->
+      <div class="premium-card">
+        <div class="premium-header">
+          <span class="plan-title">Premium Plan</span>
+          <button class="trial-btn">31 Days Free Trial</button>
+        </div>
+        <div class="price">$39/Mon</div>
+        <div class="plan">
+        <img src="43.png" alt="graph">
+        <ul class="features">
+          <li>Access to advanced workouts</li>
+          <li>Group challenges</li>
+          <li>All resources</li>
+          <li>Nutrition tracking</li>
+          <li>Trainer support</li>
+        </ul>
+      </div>
+      </div>
+
+      <!-- Start program button -->
+      <div class="start-wrapper">
+        <button class="start-btn"><a href="payment.html">Start program</a></button>
+      </div>
+    </div>
+
+    <div class="bottom-row">
+      <!-- Left: program card with image -->
+      <div class="program-card">
+        <div class="program-image">
+          <img src="40.png" alt="Running group" />
+        </div>
+        <div class="program-info">
+          <h2>Weight loss program</h2>
+          <p class="duration">30 days Duration Period</p>
+          <p class="price-local">Rs.2,500/Month</p>
+          <p class="trainer">Trainer : Sofiya thompson</p>
+          <div class="rating">★★★★★</div>
+        </div>
+      </div>
+
+      <!-- Right: description and list -->
+      <div class="program-details">
+        <h2>The weight loss Program - 2025</h2>
+        <p>
+          Shed fat, boost energy, and build lifelong healthy habits with our expertly
+          designed Weight Loss Program. This plan is ideal for individuals aiming to
+          burn calories efficiently, tone their body, and stay motivated throughout
+          their journey.
+        </p>
+        <h3>Whats:Included</h3>
+        <ul class="included">
+          <li>Daily Guided Workouts</li>
+          <li>Nutrition & Meal Plans</li>
+          <li>Weekly Progress Tracking</li>
+          <li>Motivational Challenges</li>
+          <li>Expert Tips & Coaching</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+   <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column">
+           
+            <div class="footer-logo">
+                <img src="15.png" alt="Fitness Center Logo">
+            </div></div>
+             <div class="footer-column">
+            <h3 class="column-title">About Us</h3>
+            <ul class="footer-links">
+                <li><a href="#">Who We Are</a></li>
+                <li><a href="#">Our Mission</a></li>
+                <li><a href="#">How It Works</a></li>
+                <li><a href="#">Success</a></li>
+                <li><a href="#">Courses</a></li>
+            </ul>
+        </div>
+       
+
+        <div class="footer-column">
+            <h3 class="column-title">Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="#">Browse</a></li>
+                <li><a href="#">Packages</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="column-title">Feature</h3>
+            <ul class="footer-links">
+                <li><a href="#">HIIT</a></li>
+                <li><a href="#">Strength Yoga</a></li>
+                <li><a href="#">Cardio</a></li>
+                <li><a href="#">Cycling</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-social">
+            <h3 class="column-title">Contact & Social</h3>
+            <p class="contact-info">123 saik Street, Chennai, TN</p>
+            <p class="contact-info">+91-7867980-688</p>
+            <p class="contact-info">Fitness@fitnesscenter.com</p>
+
+            <div class="social-links-area">
+                <p class="follow-text">Follow Us on :</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">▶️</a> 
+                    <a href="#" class="social-icon">📷</a> 
+                    <a href="#" class="social-icon">📘</a> 
+                </div>
+            </div>
+             <div class="footer-column">
+            <div class="footer-decoration-image">
+                <img src="dumbells.jpeg" alt="Weights and fitness equipment">
+            </div></div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p class="copyright">© 2025 Fitness Center. All rights reserved.</p>
+        <p class="legal-links">
+            <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+
+    <!-- ---------------- JS ---------------- -->
+    <script>
+
+      
+  const bellBtn = document.getElementById("bellBtn");
+  const notifyBox = document.getElementById("notifyBox");
+  const closePopup = document.getElementById("closePopup");
+
+  bellBtn.addEventListener("click", () => {
+    notifyBox.classList.add("show");
+  });
+
+  closePopup.addEventListener("click", () => {
+    notifyBox.classList.remove("show");
+  });
+
+  // close when clicking outside
+  window.addEventListener("click", (e) => {
+    if (e.target === notifyBox) {
+      notifyBox.classList.remove("show");
+    }
+  });
+
+
+
+
+     const profileIcon = document.getElementById('profileIcon');
+    const popupMenu = document.getElementById('popupMenu');
+
+    profileIcon.addEventListener('click', () => {
+      popupMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileIcon.contains(e.target) && !popupMenu.contains(e.target)) {
+        popupMenu.classList.remove('show');
+      }
+    });
+
+        // Simple Search Function
+        document.getElementById("searchInput").addEventListener("keyup", function() {
+            alert("Search triggered: " + this.value);
+        });
+    </script>
+
+</body>
+</html>

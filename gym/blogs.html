@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Center – Blogs</title>
+    <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="css/style.css">
+    <style>
+
+        * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+       font-family: 'Open Sans';
+    }
+
+    body {
+      background: #f4f4f4;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      height:200px;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav .left, nav .right {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    nav img {
+      width: 80px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .register-btn {
+      background: #FF3B30;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* SEARCH BAR */
+    .search-container {
+      position: absolute;
+      top: 150px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border: 2px solid #ccc;
+      width: 500px;
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      border-radius: 12px;
+    }
+
+    .search-container input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 18px;
+    }
+
+    .search-container svg {
+      width: 25px;
+      height: 25px;
+      cursor: pointer;
+    }
+
+
+    
+.popup-menu {
+  position: absolute;
+  top: 170px;
+  right: 60px;
+  background-color: white;
+ 
+  border-radius: 6px;
+  width: 320px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+  z-index: 1;
+}
+
+.popup-menu.show {
+  display: flex;
+}
+
+.popup-menu h3 {
+  margin: 0;
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.popup-menu ul {
+  list-style: none;
+ 
+  margin: 10;
+  padding: 20px 15px;
+}
+
+.popup-menu ul li {
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  
+}
+
+.popup-menu ul li:last-child {
+  border-bottom: none;
+ 
+}
+
+.popup-menu ul li a {
+  font-size: 20px;
+  text-decoration: none;
+  display: block;
+  color:black;
+  padding: 10px 15px;
+  transition: background 0.3s;
+}
+
+.popup-menu ul li a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 100%px;
+    margin: 0 auto;
+    /* padding-bottom: 10px; */
+    border-bottom: 1px solid #333; /* Separator line above copyright */
+}
+
+/* --- Column Styling --- */
+.footer-column {
+    flex: 1; /* Allows columns to grow */
+    min-width: 180px; /* Minimum width before wrapping */
+    margin-bottom: 10px;
+    /* padding: 0 15px; */
+}
+
+.column-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    
+}
+
+
+
+.footer-logo {
+    width: 60px; /* Size for the small logo next to 'About Us' */
+    height: 60px;
+   
+    border-radius: 5px;
+    margin-bottom: 15px;
+    display: block; /* Ensures it takes its own line */
+}
+.footer-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+.footer-about .column-title {
+    margin-top: -10px; 
+}
+
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color:black;
+    font-size: 0.95em;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #FF3B30; 
+}
+
+
+.footer-contact-social {
+    position: relative;
+    overflow: hidden; 
+}
+
+.contact-info {
+    
+    font-size: 0.95em;
+    margin-bottom: 8px;
+}
+
+.social-links-area {
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.follow-text {
+    font-weight: bold;
+    
+    margin-right: 15px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 0.8em;
+    transition: background-color 0.2s;
+}
+.social-icon:hover {
+    background-color: #FF3B30;
+}
+
+
+.footer-decoration-image {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 150px; 
+    height: auto;
+    opacity: 0.8; 
+}
+.footer-decoration-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 15px;
+    font-size: 0.85em;
+}
+
+
+
+.legal-links a {
+   
+    text-decoration: none;
+    padding: 0 5px;
+    color:black;
+}
+
+
+
+@media (max-width: 768px) {
+    .footer-container {
+        justify-content: flex-start;
+    }
+    .footer-column {
+        min-width: 45%; 
+        padding: 0 10px;
+    }
+    .footer-contact-social {
+        min-width: 100%; 
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    .footer-decoration-image {
+        display: none; 
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-column {
+        min-width: 100%; 
+    }
+}
+
+        /* ------------------ MAIN SECTION ------------------ */
+        .blogs-container {
+            width: 80%;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .blog-card {
+            margin-top: 35px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .blog-card img {
+            width: 320px;
+            border-radius: 10px;
+        }
+
+        .blog-text {
+            text-align: left;
+        }
+
+        .blog-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* ------------------ FOOTER ------------------ */
+        
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            .blog-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            footer div {
+                width: 45%;
+                margin-top: 20px;
+            }
+        }
+
+      
+    </style>
+</head>
+<body>
+
+    <nav>
+    <div class="left">
+      <img src="15.png" alt="Logo" />
+      </div>
+      <a href="home.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="weekly.html">Tracking</a>
+      <a href="Subscription_plans.html">Subscriptions</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+         <img src="44.png" alt="profile"  id="profileIcon">
+        <a href="wishlist.html"><i class="fa fa-heart" style="font-size: 20px;"></i></a>
+         <button id="bellBtn" class="icon-btn">
+     <i class="fa fa-bell" style="font-size: 24px;"></i>
+
+    </button>
+        
+
+    <div id="notifyBox" class="notify-popup">
+  <div class="notify-content">
+    <div class="notify-header">
+      <h3>Program Notification Messages</h3>
+      <button id="closePopup" class="close-btn">&times;</button>
+    </div>
+    <p>1. New program Available</p>
+    <p>New program Alert!</p>
+    <p>
+      Advanced fitnesswellness Techniques is now live. Start learning the latest
+      in worldwide and user flows today.
+    </p>
+  </div>
+</div>
+         <div class="search-container">
+    <input type="text" placeholder="Search program" />
+    <a href="programs.html">🔍</a>
+  </div>
+    </nav>
+
+     <div class="popup-menu" id="popupMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li><a href="personal-information.html">Account Information</a></li>
+      <li><a href="my-program.html">My Program</a></li>
+      <li><a href="password.html">Password Manager</a></li>
+      <li><a href="logout.html">Logout</a></li>
+    </ul>
+  </div>
+
+ 
+
+
+   
+    <div class="blogs-container">
+       
+        <h2>Our Fitness Blogs</h2>
+        <p>Fitness & Health Insights</p>
+
+        <div class="blog-card">
+            <img src="16.png">
+            <div class="blog-text">
+                <p class="blog-title">Top 5 Nutrition Tips for Faster Recovery</p>
+                <p>Fuel your body the right way! Learn how balanced meals and proper hydration can speed up recovery and support muscle growth.</p>
+                
+                <p class="blog-title">10-Minute Workouts for Busy Professionals</p>
+                <p>No time? No problem. Try these short, high-impact routines you can do anywhere to burn calories and boost stamina.</p>
+            </div>
+        </div>
+
+        <br><br>
+
+        <p style="font-weight: bold;">Tips, guides, and motivation to keep you moving strong.</p>
+        <p><u>How to Use Wearables to Improve Performance</u></p>
+
+        <div class="blog-card">
+            <img src="17.png">
+            <div class="blog-text">
+                <p class="blog-title">Top 5 Fitness Apps to Track Your Progress in 2025</p>
+                <p>1. From tracking heart rate to sleep cycles, discover how wearables can help maximize your training efficiency.</p>
+                <p>2. Tracking your progress helps you stay accountable and visualize your journey. Even small improvements like an extra rep or faster mile can be powerful motivators.</p>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column">
+           
+            <div class="footer-logo">
+                <img src="15.png" alt="Fitness Center Logo">
+            </div></div>
+             <div class="footer-column">
+            <h3 class="column-title">About Us</h3>
+            <ul class="footer-links">
+                <li><a href="#">Who We Are</a></li>
+                <li><a href="#">Our Mission</a></li>
+                <li><a href="#">How It Works</a></li>
+                <li><a href="#">Success</a></li>
+                <li><a href="#">Courses</a></li>
+            </ul>
+        </div>
+       
+
+        <div class="footer-column">
+            <h3 class="column-title">Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="#">Browse</a></li>
+                <li><a href="#">Packages</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="column-title">Feature</h3>
+            <ul class="footer-links">
+                <li><a href="#">HIIT</a></li>
+                <li><a href="#">Strength Yoga</a></li>
+                <li><a href="#">Cardio</a></li>
+                <li><a href="#">Cycling</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-social">
+            <h3 class="column-title">Contact & Social</h3>
+            <p class="contact-info">123 saik Street, Chennai, TN</p>
+            <p class="contact-info">+91-7867980-688</p>
+            <p class="contact-info">Fitness@fitnesscenter.com</p>
+
+            <div class="social-links-area">
+                <p class="follow-text">Follow Us on :</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">▶️</a> 
+                    <a href="#" class="social-icon">📷</a> 
+                    <a href="#" class="social-icon">📘</a> 
+                </div>
+            </div>
+             <div class="footer-column">
+            <div class="footer-decoration-image">
+                <img src="dumbells.jpeg" alt="Weights and fitness equipment">
+            </div></div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p class="copyright">© 2025 Fitness Center. All rights reserved.</p>
+        <p class="legal-links">
+            <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+
+    <!-- ---------------- JS ---------------- -->
+    <script>
+
+      
+  const bellBtn = document.getElementById("bellBtn");
+  const notifyBox = document.getElementById("notifyBox");
+  const closePopup = document.getElementById("closePopup");
+
+  bellBtn.addEventListener("click", () => {
+    notifyBox.classList.add("show");
+  });
+
+  closePopup.addEventListener("click", () => {
+    notifyBox.classList.remove("show");
+  });
+
+  // close when clicking outside
+  window.addEventListener("click", (e) => {
+    if (e.target === notifyBox) {
+      notifyBox.classList.remove("show");
+    }
+  });
+
+
+
+
+     const profileIcon = document.getElementById('profileIcon');
+    const popupMenu = document.getElementById('popupMenu');
+
+    profileIcon.addEventListener('click', () => {
+      popupMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileIcon.contains(e.target) && !popupMenu.contains(e.target)) {
+        popupMenu.classList.remove('show');
+      }
+    });
+
+        // Simple Search Function
+        document.getElementById("searchInput").addEventListener("keyup", function() {
+            alert("Search triggered: " + this.value);
+        });
+    </script>
+
+</body>
+</html>

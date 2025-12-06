@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition & Meals</title>
+ <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    max-width: 900px;
+}
+
+.title, .sub-title {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.header-img img {
+    width: 50%;
+    border-radius: 8px;
+    margin-left: 270px;     
+}
+
+.feature-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+
+
+.feature-box1 {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+.feature-box label {
+    font-size: 14px;
+}
+
+
+.option-box label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title {
+    margin: 20px 0;
+    font-size: 24px;
+}
+
+/* Two-column layout */
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.col h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+/* Sections below */
+.section {
+    margin-bottom: 30px;
+}
+
+.section h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Tick icon */
+.tick {
+    color: green;
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .two-col, .option-box {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+     <nav>
+    <div class="left">
+      <img src="15.png" alt="Logo" />
+      </div>
+      <a href="home.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="weekly.html">Tracking</a>
+      <a href="Subscription_plans.html">Subscriptions</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+         <img src="44.png" alt="profile"  id="profileIcon">
+        <a href="wishlist.html"><i class="fa fa-heart" style="font-size: 20px;"></i></a>
+         <button id="bellBtn" class="icon-btn">
+     <i class="fa fa-bell" style="font-size: 24px;"></i>
+
+    </button>
+        
+
+    <div id="notifyBox" class="notify-popup">
+  <div class="notify-content">
+    <div class="notify-header">
+      <h3>Program Notification Messages</h3>
+      <button id="closePopup" class="close-btn">&times;</button>
+    </div>
+    <p>1. New program Available</p>
+    <p>New program Alert!</p>
+    <p>
+      Advanced fitnesswellness Techniques is now live. Start learning the latest
+      in worldwide and user flows today.
+    </p>
+  </div>
+</div>
+         <div class="search-container">
+    <input type="text" placeholder="Search program" />
+    <a href="programs.html">🔍</a>
+  </div>
+    </nav>
+
+     <div class="popup-menu" id="popupMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li><a href="personal-information.html">Account Information</a></li>
+      <li><a href="my-program.html">My Program</a></li>
+      <li><a href="password.html">Password Manager</a></li>
+      <li><a href="logout.html">Logout</a></li>
+    </ul>
+  </div>
+
+ 
+
+<div class="container">
+
+    <h2 class="title">Expert Tips and Coaching</h2>
+
+    <!-- Header Image -->
+    <div class="header-img">
+        <img src="22.jpeg" alt="Food Prep">
+    </div><br><br>
+
+    <!-- Feature Box -->
+    <div class="feature-box">
+        <label><input type="radio" name="feat"> Weekly Progress Tracking</label>
+        <label><input type="radio" name="feat" > Daily Guided Workouts</label>
+    </div><br>
+     <div class="feature-box1">
+        <label><input type="radio" name="feat" checked>Nutrition & Meal Plans </label></div><br>
+         <div class="feature-box">
+        <label><input type="radio" name="feat"> Motivational Challenges</label>
+        <label><input type="radio" name="feat"> Expert Tips & Coaching</label>
+        </div>
+    </div><br><br>
+
+    <h2 class="section-title">Expert Tips & Coaching</h2>
+
+    <!-- Two Column Section -->
+    <div class="two-col">
+
+        <div class="col">
+            <h3>Video Tutorials by Certified Trainers</h3>
+            <p><span class="tick">✔</span> Strength training form corrections</p>
+            <p><span class="tick">✔</span> Effective cardio workouts</p>
+            <p><span class="tick">✔</span> Posture improvement guidance</p>
+            <p><span class="tick">✔</span> Mobility & flexibility routines</p>
+        </div>
+
+        <div class="col">
+            <h3>Weekly Live Q&A Sessions</h3>
+            <p><span class="tick">✔</span> Ask fitness experts your questions live</p>
+            <p><span class="tick">✔</span> Topics include nutrition, recovery, muscle gain</p>
+            <p><span class="tick">✔</span> Mindset & motivation advice</p>
+        </div>
+          </div>
+
+    <!-- Fitness Myths Section -->
+    <div class="section">
+        <h3>Fitness Myths Busted</h3>
+        <p><span class="tick">✔</span> Short expert videos debunking common misconceptions</p>
+        <p><span class="tick">✔</span> Example: Lifting makes you bulky? Can you spot reduce fat?</p>
+    </div>
+
+    <!-- Goal-Oriented Workout Adjustments -->
+    <div class="section">
+        <h3>Goal-Oriented Workout Adjustments</h3>
+        <p><span class="tick">✔</span> Expert suggestions to tweak your workout based on progress</p>
+        <p><span class="tick">✔</span> Switch between fat loss, endurance, or muscle gain plans</p>
+    </div>
+
+</div>
+       
+
+     <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column">
+           
+            <div class="footer-logo">
+                <img src="15.png" alt="Fitness Center Logo">
+            </div></div>
+             <div class="footer-column">
+            <h3 class="column-title">About Us</h3>
+            <ul class="footer-links">
+                <li><a href="#">Who We Are</a></li>
+                <li><a href="#">Our Mission</a></li>
+                <li><a href="#">How It Works</a></li>
+                <li><a href="#">Success</a></li>
+                <li><a href="#">Courses</a></li>
+            </ul>
+        </div>
+       
+
+        <div class="footer-column">
+            <h3 class="column-title">Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="#">Browse</a></li>
+                <li><a href="#">Packages</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="column-title">Feature</h3>
+            <ul class="footer-links">
+                <li><a href="#">HIIT</a></li>
+                <li><a href="#">Strength Yoga</a></li>
+                <li><a href="#">Cardio</a></li>
+                <li><a href="#">Cycling</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-social">
+            <h3 class="column-title">Contact & Social</h3>
+            <p class="contact-info">123 saik Street, Chennai, TN</p>
+            <p class="contact-info">+91-7867980-688</p>
+            <p class="contact-info">Fitness@fitnesscenter.com</p>
+
+            <div class="social-links-area">
+                <p class="follow-text">Follow Us on :</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">▶️</a> 
+                    <a href="#" class="social-icon">📷</a> 
+                    <a href="#" class="social-icon">📘</a> 
+                </div>
+            </div>
+             <div class="footer-column">
+            <div class="footer-decoration-image">
+                <img src="dumbells.jpeg" alt="Weights and fitness equipment">
+            </div></div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p class="copyright">© 2025 Fitness Center. All rights reserved.</p>
+        <p class="legal-links">
+            <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+
+    <!-- ---------------- JS ---------------- -->
+    <script>
+
+      
+  const bellBtn = document.getElementById("bellBtn");
+  const notifyBox = document.getElementById("notifyBox");
+  const closePopup = document.getElementById("closePopup");
+
+  bellBtn.addEventListener("click", () => {
+    notifyBox.classList.add("show");
+  });
+
+  closePopup.addEventListener("click", () => {
+    notifyBox.classList.remove("show");
+  });
+
+  // close when clicking outside
+  window.addEventListener("click", (e) => {
+    if (e.target === notifyBox) {
+      notifyBox.classList.remove("show");
+    }
+  });
+
+
+
+
+     const profileIcon = document.getElementById('profileIcon');
+    const popupMenu = document.getElementById('popupMenu');
+
+    profileIcon.addEventListener('click', () => {
+      popupMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileIcon.contains(e.target) && !popupMenu.contains(e.target)) {
+        popupMenu.classList.remove('show');
+      }
+    });
+
+        // Simple Search Function
+        document.getElementById("searchInput").addEventListener("keyup", function() {
+            alert("Search triggered: " + this.value);
+        });
+    </script>
+
+
+ 
+    
+
+
+</body>
+</html>

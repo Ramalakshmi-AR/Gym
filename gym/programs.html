@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Programs Filter</title>
+     <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+   
+:root {
+    --red-primary: #f71414; 
+    --light-gray-bg: #f7f7f7;
+    --dark-text: #333;
+    --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    overflow-x: hidden; 
+}
+
+
+.filter-trigger {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px; /* Same width as the sidebar */
+    height: 100vh;
+    padding: 20px;
+    background-color: var(--light-gray-bg);
+    color: var(--dark-text);
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 100;
+    border-right: 1px solid #ddd;
+    /* Vertically center the text and icon */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 40px; 
+}
+
+.filter-trigger i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.filter-trigger img{
+width:250px;
+height:150vh;
+}
+/* --- Filter Sidebar (The Red Box) --- */
+.filter-sidebar {
+    position: fixed;
+    top: 0;
+    left: -350px; /* Initially hidden off-screen */
+    width: 250px;
+    height: 100vh;
+    background-color: var(--red-primary);
+    color: white;
+    padding: 20px 20px 20px 40px; 
+    transition: left 0.3s ease-in-out; 
+    z-index: 200; 
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    overflow-y: auto; 
+}
+
+/* Class added by JavaScript to show the sidebar */
+.filter-sidebar.show-sidebar {
+    left: 0;
+}
+
+/* --- Filter Groups within Sidebar --- */
+.filter-group {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.filter-group h4 {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.filter-option {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.filter-option label {
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.filter-option input[type="checkbox"] {
+    accent-color: white; 
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: white;
+    color: var(--red-primary);
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+
+.main-container {
+    padding-left: 250px;
+    min-height: 100vh;
+    background-color: white;
+}
+
+/* Class added by JavaScript to shift content when sidebar is open */
+.main-container.shifted {
+    padding-left: 250px; /* Keep the padding the same, or adjust if you want it to slide */
+}
+
+.content-area {
+    padding: 20px;
+}
+
+.program-cards-grid {
+    display: grid;
+    /* Create a responsive grid with 3 columns minimum 280px wide */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 25px;
+    padding-top: 20px;
+}
+
+/* --- Program Card Styling --- */
+.program-card {
+    background-color: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    padding-bottom: 15px;
+    text-align: center;
+}
+
+.card-image-wrapper {
+    position: relative;
+    height: 180px; /* Fixed height for consistent cards */
+    overflow: hidden;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.favorite-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    padding: 5px;
+    font-size: 0.8em;
+}
+
+.program-card h4 {
+    font-size: 1.1em;
+    margin: 15px 0 5px 0;
+    color: var(--red-primary);
+}
+
+.program-card p {
+    margin: 3px 0;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.program-card .price {
+    font-weight: bold;
+    color: var(--dark-text);
+    margin: 10px 0 15px 0;
+}
+
+.btn-subscribe {
+    background-color: black;
+    color: white;
+    padding: 8px 30px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+    </style>
+</head>
+<body>
+
+     <nav>
+    <div class="left">
+      <img src="15.png" alt="Logo" />
+      </div>
+      <a href="home.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="weekly.html">Tracking</a>
+      <a href="Subscription_plans.html">Subscriptions</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+         <img src="44.png" alt="profile"  id="profileIcon">
+        <a href="wishlist.html"><i class="fa fa-heart" style="font-size: 20px;"></i></a>
+         <button id="bellBtn" class="icon-btn">
+     <i class="fa fa-bell" style="font-size: 24px;"></i>
+
+    </button>
+        
+
+    <div id="notifyBox" class="notify-popup">
+  <div class="notify-content">
+    <div class="notify-header">
+      <h3>Program Notification Messages</h3>
+      <button id="closePopup" class="close-btn">&times;</button>
+    </div>
+    <p>1. New program Available</p>
+    <p>New program Alert!</p>
+    <p>
+      Advanced fitnesswellness Techniques is now live. Start learning the latest
+      in worldwide and user flows today.
+    </p>
+  </div>
+</div>
+         <div class="search-container">
+    <input type="text" placeholder="Search program" />
+    <a href="programs.html">🔍</a>
+  </div>
+    </nav>
+
+     <div class="popup-menu" id="popupMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li><a href="personal-information.html">Account Information</a></li>
+      <li><a href="my-program.html">My Program</a></li>
+      <li><a href="password.html">Password Manager</a></li>
+      <li><a href="logout.html">Logout</a></li>
+    </ul>
+  </div>
+
+ 
+
+    <div class="main-container">
+        
+        <div class="filter-trigger" id="filterTrigger">
+            <div class="categories"><i class="fas fa-filter"></i> Filter Categories</div>
+            <img src="20.png" alt="fitman">
+        </div>
+        
+        <div class="filter-sidebar" id="filterSidebar">
+            
+            <div class="filter-group">
+                <h4>Types of Program</h4>
+                <div class="filter-option"><input type="checkbox" value="weightLoss" id="weightLoss"><label for="weightLoss">Weight loss</label></div>
+                <div class="filter-option"><input type="checkbox" value="muscleGain" id="muscleGain"><label for="muscleGain">Muscle gain</label></div>
+                <div class="filter-option"><input type="checkbox" value="flexibility" id="flexibility"><label for="flexibility">Flexibility Mindfulness</label></div>
+                <div class="filter-option"><input type="checkbox" value="endurance" id="endurance"><label for="endurance">Endurance</label></div>
+                <div class="filter-option"><input type="checkbox" value="generalFitness" id="generalFitness"><label for="generalFitness">General fitness</label></div>
+                <div class="filter-option"><input type="checkbox" value="strengthTraining" id="strengthTraining"><label for="strengthTraining">Strength training</label></div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Program Type</h4>
+                <div class="filter-option"><input type="checkbox" id="dailyWorkouts"><label for="dailyWorkouts">Daily workouts</label></div>
+                <div class="filter-option"><input type="checkbox" id="personalTrainings"><label for="personalTrainings">Personal Trainings</label></div>
+                <div class="filter-option"><input type="checkbox" id="corporateWellness"><label for="corporateWellness">Corporate wellness</label></div>
+                <div class="filter-option"><input type="checkbox" id="videoBased"><label for="videoBased">Video Based session</label></div>
+                <div class="filter-option"><input type="checkbox" id="homeWorkouts"><label for="homeWorkouts">Home workouts</label></div>
+            </div>
+             <div class="filter-group">
+                <h4>Duration</h4>
+                <div class="filter-option"><input type="checkbox" id="dailyWorkouts"><label for="dailyWorkouts">7Days</label></div>
+                <div class="filter-option"><input type="checkbox" id="personalTrainings"><label for="personalTrainings">14Days</label></div>
+                <div class="filter-option"><input type="checkbox" id="corporateWellness"><label for="corporateWellness">30Days</label></div>
+                <div class="filter-option"><input type="checkbox" id="videoBased"><label for="videoBased">3 Months</label></div>
+                <div class="filter-option"><input type="checkbox" id="homeWorkouts"><label for="homeWorkouts">Ongoing</label></div>
+            </div>
+
+             <div class="filter-group">
+                <h4>Subscription Type</h4>
+                <div class="filter-option"><input type="checkbox" id="dailyWorkouts"><label for="dailyWorkouts">Basic Plan</label></div>
+                <div class="filter-option"><input type="checkbox" id="personalTrainings"><label for="personalTrainings">Premium Plan</label></div>
+                <div class="filter-option"><input type="checkbox" id="corporateWellness"><label for="corporateWellness">Standard Plan</label></div>
+                   </div>
+
+                    <div class="filter-group">
+                <h4>Ratings</h4>
+                <div class="filter-option"><input type="checkbox" id="dailyWorkouts"><label for="dailyWorkouts">5 Star <span>⋆⋆⋆⋆⋆</span></label></div>
+                <div class="filter-option"><input type="checkbox" id="personalTrainings"><label for="personalTrainings">4 Star & Above</label></div>
+                
+                   </div>
+            
+            <button class="submit-btn">Submit</button>
+        </div>
+
+        <div class="content-area">
+            
+            <div class="program-cards-grid">
+                <div class="program-card" data-program-type="hiit">
+                    <div class="card-image-wrapper">
+                        <img src="21.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>HIIT Fitness</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+
+                <div class="program-card" data-program-type="personalTraining">
+                    <div class="card-image-wrapper">
+                        <img src="22.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Personal Training</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+
+                 <div class="program-card" data-program-type="corporate">
+                    <div class="card-image-wrapper">
+                        <img src="23.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Corporate Wellness</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="nutrition">
+                    <div class="card-image-wrapper">
+                        <img src="24.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Nutrition Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="cardio">
+                    <div class="card-image-wrapper">
+                        <img src="25.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Cardio Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="health">  
+                    <div class="card-image-wrapper">
+                        <img src="26.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>HealthCare Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+
+                 <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="27.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="strengthTraining">
+                    <div class="card-image-wrapper">
+                        <img src="28.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Strength Trainging</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="yoga">
+                    <div class="card-image-wrapper">
+                        <img src="30.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Yoga Meditation</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="31.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="32.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="33.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+
+                 <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="34.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+
+                 <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="35.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="36.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="37.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                 <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="38.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+
+
+                <div class="program-card" data-program-type="weightLoss"> 
+                    <div class="card-image-wrapper">
+                        <img src="39.jpeg" alt="HIIT Fitness"> 
+                        <span class="favorite-icon"><i class="far fa-heart"></i></span>
+                    </div>
+                    <h4>Weight Loss Program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer : **Thompson**</p>
+                    <p class="price">Rupees:2500/Month</p>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+                </div>
+        </div>
+
+    </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column">
+           
+            <div class="footer-logo">
+                <img src="15.png" alt="Fitness Center Logo">
+            </div></div>
+             <div class="footer-column">
+            <h3 class="column-title">About Us</h3>
+            <ul class="footer-links">
+                <li><a href="#">Who We Are</a></li>
+                <li><a href="#">Our Mission</a></li>
+                <li><a href="#">How It Works</a></li>
+                <li><a href="#">Success</a></li>
+                <li><a href="#">Courses</a></li>
+            </ul>
+        </div>
+       
+
+        <div class="footer-column">
+            <h3 class="column-title">Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="#">Browse</a></li>
+                <li><a href="#">Packages</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="column-title">Feature</h3>
+            <ul class="footer-links">
+                <li><a href="#">HIIT</a></li>
+                <li><a href="#">Strength Yoga</a></li>
+                <li><a href="#">Cardio</a></li>
+                <li><a href="#">Cycling</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-social">
+            <h3 class="column-title">Contact & Social</h3>
+            <p class="contact-info">123 saik Street, Chennai, TN</p>
+            <p class="contact-info">+91-7867980-688</p>
+            <p class="contact-info">Fitness@fitnesscenter.com</p>
+
+            <div class="social-links-area">
+                <p class="follow-text">Follow Us on :</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">▶️</a> 
+                    <a href="#" class="social-icon">📷</a> 
+                    <a href="#" class="social-icon">📘</a> 
+                </div>
+            </div>
+             <div class="footer-column">
+            <div class="footer-decoration-image">
+                <img src="dumbells.jpeg" alt="Weights and fitness equipment">
+            </div></div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p class="copyright">© 2025 Fitness Center. All rights reserved.</p>
+        <p class="legal-links">
+            <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+
+    <!-- ---------------- JS ---------------- -->
+    <script>
+
+      
+  const bellBtn = document.getElementById("bellBtn");
+  const notifyBox = document.getElementById("notifyBox");
+  const closePopup = document.getElementById("closePopup");
+
+  bellBtn.addEventListener("click", () => {
+    notifyBox.classList.add("show");
+  });
+
+  closePopup.addEventListener("click", () => {
+    notifyBox.classList.remove("show");
+  });
+
+  // close when clicking outside
+  window.addEventListener("click", (e) => {
+    if (e.target === notifyBox) {
+      notifyBox.classList.remove("show");
+    }
+  });
+
+
+
+
+     const profileIcon = document.getElementById('profileIcon');
+    const popupMenu = document.getElementById('popupMenu');
+
+    profileIcon.addEventListener('click', () => {
+      popupMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileIcon.contains(e.target) && !popupMenu.contains(e.target)) {
+        popupMenu.classList.remove('show');
+      }
+    });
+
+        // Simple Search Function
+        document.getElementById("searchInput").addEventListener("keyup", function() {
+            alert("Search triggered: " + this.value);
+        });
+   
+
+        document.addEventListener('DOMContentLoaded', () => {
+    const filterTrigger = document.getElementById('filterTrigger');
+    const filterSidebar = document.getElementById('filterSidebar');
+
+    // Toggle the 'show-sidebar' class on the sidebar when the trigger is clicked
+    filterTrigger.addEventListener('click', () => {
+        filterSidebar.classList.toggle('show-sidebar');
+    });
+
+    // OPTIONAL: Hide the sidebar if the user clicks outside of it
+    document.addEventListener('click', (event) => {
+        const isClickInsideSidebar = filterSidebar.contains(event.target);
+        const isClickOnTrigger = filterTrigger.contains(event.target);
+
+        if (!isClickInsideSidebar && !isClickOnTrigger && filterSidebar.classList.contains('show-sidebar')) {
+            filterSidebar.classList.remove('show-sidebar');
+        }
+    });
+});
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const submitBtn = document.querySelector(".submit-btn");
+    const cards = document.querySelectorAll(".program-card");
+    const checkboxes = document.querySelectorAll("input[type='checkbox']");
+
+    submitBtn.addEventListener("click", () => {
+
+        // Get all selected checkbox values
+        let selected = [];
+        checkboxes.forEach(cb => {
+            if (cb.checked) selected.push(cb.value);
+        });
+
+        // If no filter selected → Show all cards
+        if (selected.length === 0) {
+            cards.forEach(card => card.style.display = "block");
+            return;
+        }
+
+        // Filter logic
+        cards.forEach(card => {
+            const type = card.getAttribute("data-program-type");
+
+            if (selected.includes(type)) {
+                card.style.display = "block";  // Show matched card
+            } else {
+                card.style.display = "none";   // Hide unmatched card
+            }
+        });
+
+    });
+
+});
+
+
+
+    </script>
+</body>
+</html>

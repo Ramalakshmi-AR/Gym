@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Plans</title>
+     <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    
+:root {
+    --light-gray-bg: #f5f5f5; 
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --green-check: #4CAF50;
+    --red-cross: #f44336;
+    --red-button: #ff5757;
+    --blue-trial: #2196F3;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-gray-bg);
+    color: #333;
+}
+
+.subscription-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2em;
+    font-weight: 600;
+    margin-bottom: 50px;
+}
+
+
+.pricing-cards-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.plan-card {
+    background-color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    flex: 1; 
+    max-width: 350px;
+    transition: transform 0.3s;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px); 
+}
+
+.plan-card h3 {
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.plan-card .price {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+
+.trial-info {
+    font-size: 0.8em;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.no-trial {
+    background-color: #333;
+    color: white;
+}
+
+.blue-trial {
+    background-color: var(--blue-trial);
+    color: white;
+}
+
+.red-trial {
+    background-color: var(--red-button);
+    color: white;
+}
+
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.features-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.features-list li i {
+    margin-right: 10px;
+}
+
+.check-green {
+    color: var(--green-check);
+}
+
+.cross-red {
+    color: var(--red-cross);
+}
+
+/* Card Buttons */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    flex: 1;
+    transition: background-color 0.2s;
+}
+
+.btn-subscribe-basic {
+    background-color: #f4f4f4;
+    color: #444;
+    border: 1px solid #ddd;
+}
+
+.btn-subscribe-red {
+    background-color: var(--red-button);
+    color: white;
+}
+
+.btn-view-details {
+    background-color: white;
+    color: #555;
+    border: 1px solid #ddd;
+}
+
+
+.details-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.details-column {
+    flex: 1;
+    max-width: 350px;
+    padding: 0 10px;
+}
+
+.details-title {
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.detailed-list {
+    list-style: none;
+    padding: 0;
+}
+
+.detailed-list li {
+    padding: 10px 0;
+    color: #555;
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.detailed-list li i {
+    margin-right: 10px;
+    color: var(--green-check);
+}
+
+
+@media (max-width: 992px) {
+    .pricing-cards-grid, .details-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    
+    .plan-card, .details-column {
+        max-width: 80%;
+    }
+}
+    </style>
+</head>
+<body>
+     <nav>
+    <div class="left">
+      <img src="15.png" alt="Logo" />
+      </div>
+      <a href="home.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="weekly.html">Tracking</a>
+      <a href="Subscription_plans.html">Subscriptions</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+         <img src="44.png" alt="profile"  id="profileIcon">
+        <a href="wishlist.html"><i class="fa fa-heart" style="font-size: 20px;"></i></a>
+         <button id="bellBtn" class="icon-btn">
+     <i class="fa fa-bell" style="font-size: 24px;"></i>
+
+    </button>
+        
+
+    <div id="notifyBox" class="notify-popup">
+  <div class="notify-content">
+    <div class="notify-header">
+      <h3>Program Notification Messages</h3>
+      <button id="closePopup" class="close-btn">&times;</button>
+    </div>
+    <p>1. New program Available</p>
+    <p>New program Alert!</p>
+    <p>
+      Advanced fitnesswellness Techniques is now live. Start learning the latest
+      in worldwide and user flows today.
+    </p>
+  </div>
+</div>
+         <div class="search-container">
+    <input type="text" placeholder="Search program" />
+    <a href="programs.html">🔍</a>
+  </div>
+    </nav>
+
+     <div class="popup-menu" id="popupMenu">
+    <h3>My Accounts</h3>
+    <ul>
+      <li><a href="personal-information.html">Account Information</a></li>
+      <li><a href="my-program.html">My Program</a></li>
+      <li><a href="password.html">Password Manager</a></li>
+      <li><a href="logout.html">Logout</a></li>
+    </ul>
+  </div>
+
+ 
+
+
+    <div class="subscription-container">
+        <h2 class="section-title">Subscribtion</h2>
+
+        <div class="pricing-cards-grid">
+
+            <div class="plan-card basic-plan">
+                <h3>Basic Plan</h3>
+                <p class="price">$7/Mon</p>
+                <div class="trial-info no-trial">No Free Trial</div>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle check-green"></i> Limited Access only</li>
+                    <li><i class="fas fa-times-circle cross-red"></i> Group challenges</li>
+                    <li><i class="fas fa-times-circle cross-red"></i> All Resources</li>
+                    <li><i class="fas fa-times-circle cross-red"></i> Nutrition tracking</li>
+                    <li><i class="fas fa-times-circle cross-red"></i> Trainer support</li>
+                </ul>
+                
+                <div class="card-actions">
+                    <button class="btn btn-subscribe-basic">Subscribe Now</button>
+                    <button class="btn btn-view-details">View details</button>
+                </div>
+            </div>
+
+            <div class="plan-card premium-plan">
+                <h3>Premium Plan</h3>
+                <p class="price">$39/Mon</p>
+                <div class="trial-info blue-trial">14 Days Free Trail</div>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle check-green"></i> Access to advanced workouts</li>
+                    <li><i class="fas fa-check-circle check-green"></i> Group challenges</li>
+                    <li><i class="fas fa-check-circle check-green"></i> All Resources</li>
+                    <li><i class="fas fa-check-circle check-green"></i> Nutrition tracking</li>
+                    <li><i class="fas fa-check-circle check-green"></i> Trainer support</li>
+                </ul>
+                
+                <div class="card-actions">
+                    <button class="btn btn-subscribe-red">Subscribe Now</button>
+                    <button class="btn btn-view-details">View details</button>
+                </div>
+            </div>
+
+            <div class="plan-card standard-plan">
+                <h3>Standard Plan</h3>
+                <p class="price">$19/Mon</p>
+                <div class="trial-info red-trial">7 Days Free Trail</div>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle check-green"></i> Access to advanced workouts</li>
+                    <li><i class="fas fa-check-circle check-green"></i> Group challenges</li>
+                    <li><i class="fas fa-times-circle cross-red"></i> All Resources</li>
+                    <li><i class="fas fa-times-circle cross-red"></i> Nutrition tracking</li>
+                    <li><i class="fas fa-times-circle cross-red"></i> Trainer support</li>
+                </ul>
+                
+                <div class="card-actions">
+                    <button class="btn btn-subscribe-red">Subscribe Now</button>
+                    <button class="btn btn-view-details">View details</button>
+                </div>
+            </div>
+
+        </div> <div class="details-section">
+            
+            <div class="details-column">
+                <h4 class="details-title">Basic Plan details</h4>
+                <ul class="detailed-list">
+                    <li><i class="fas fa-check-circle check-green"></i> Limited (Beginner only)</li>
+                    <li><i class="fas fa-check-circle check-green"></i> 10 Videos</li>
+                    <li><i class="fas fa-check-circle check-green"></i> Mobile Only</li>
+                    <li><i class="fas fa-check-circle check-green"></i> ₹199/month</li>
+                </ul>
+            </div>
+
+            <div class="details-column">
+                <h4 class="details-title">Premium Plan details</h4>
+                <ul class="detailed-list">
+                    <li><i class="fas fa-check-circle check-green"></i> Basic to Intermediate</li>
+                    <li><i class="fas fa-check-circle check-green"></i> 20+ Videos</li>
+                    <li><i class="fas fa-check-circle check-green"></i> Mobile Only</li>
+                    <li><i class="fas fa-check-circle check-green"></i> ₹499/month</li>
+                </ul>
+            </div>
+
+            <div class="details-column">
+                <h4 class="details-title">Standard Plan details</h4>
+                <ul class="detailed-list">
+                    <li><i class="fas fa-check-circle check-green"></i> Full Access (All levels)</li>
+                    <li><i class="fas fa-check-circle check-green"></i> 200+ HD Tutorials</li>
+                    <li><i class="fas fa-check-circle check-green"></i> Mobile + Web</li>
+                    <li><i class="fas fa-check-circle check-green"></i> ₹999/month</li>
+                </ul>
+            </div>
+
+        </div> </div> 
+    
+     <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column">
+           
+            <div class="footer-logo">
+                <img src="15.png" alt="Fitness Center Logo">
+            </div></div>
+             <div class="footer-column">
+            <h3 class="column-title">About Us</h3>
+            <ul class="footer-links">
+                <li><a href="#">Who We Are</a></li>
+                <li><a href="#">Our Mission</a></li>
+                <li><a href="#">How It Works</a></li>
+                <li><a href="#">Success</a></li>
+                <li><a href="#">Courses</a></li>
+            </ul>
+        </div>
+       
+
+        <div class="footer-column">
+            <h3 class="column-title">Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="#">Browse</a></li>
+                <li><a href="#">Packages</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 class="column-title">Feature</h3>
+            <ul class="footer-links">
+                <li><a href="#">HIIT</a></li>
+                <li><a href="#">Strength Yoga</a></li>
+                <li><a href="#">Cardio</a></li>
+                <li><a href="#">Cycling</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-social">
+            <h3 class="column-title">Contact & Social</h3>
+            <p class="contact-info">123 saik Street, Chennai, TN</p>
+            <p class="contact-info">+91-7867980-688</p>
+            <p class="contact-info">Fitness@fitnesscenter.com</p>
+
+            <div class="social-links-area">
+                <p class="follow-text">Follow Us on :</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">▶️</a> 
+                    <a href="#" class="social-icon">📷</a> 
+                    <a href="#" class="social-icon">📘</a> 
+                </div>
+            </div>
+             <div class="footer-column">
+            <div class="footer-decoration-image">
+                <img src="dumbells.jpeg" alt="Weights and fitness equipment">
+            </div></div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p class="copyright">© 2025 Fitness Center. All rights reserved.</p>
+        <p class="legal-links">
+            <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+
+    <!-- ---------------- JS ---------------- -->
+    <script>
+
+      
+  const bellBtn = document.getElementById("bellBtn");
+  const notifyBox = document.getElementById("notifyBox");
+  const closePopup = document.getElementById("closePopup");
+
+  bellBtn.addEventListener("click", () => {
+    notifyBox.classList.add("show");
+  });
+
+  closePopup.addEventListener("click", () => {
+    notifyBox.classList.remove("show");
+  });
+
+  // close when clicking outside
+  window.addEventListener("click", (e) => {
+    if (e.target === notifyBox) {
+      notifyBox.classList.remove("show");
+    }
+  });
+
+
+
+
+     const profileIcon = document.getElementById('profileIcon');
+    const popupMenu = document.getElementById('popupMenu');
+
+    profileIcon.addEventListener('click', () => {
+      popupMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileIcon.contains(e.target) && !popupMenu.contains(e.target)) {
+        popupMenu.classList.remove('show');
+      }
+    });
+
+        // Simple Search Function
+        document.getElementById("searchInput").addEventListener("keyup", function() {
+            alert("Search triggered: " + this.value);
+        });
+    </script>
+</body>
+</html>
